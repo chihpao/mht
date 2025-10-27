@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>容貌焦慮與社交恐懼自評量表</title>
+    <meta name="description" content="整合容貌焦慮症量表與社交恐懼症量表，提供快速自我檢測與分數判讀。">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <header>
+        <h1>容貌焦慮與社交恐懼自評量表</h1>
+        <p>透過上方選單切換兩份常用的心理健康篩檢表。請依照目前的真實感受作答，完成後即可在頁面即時查看計分與判讀。</p>
+    </header>
+
+    <div class="top-bar">
+        <span class="top-tip">填寫過程若需要放鬆，隨時可切換靜心模式。</span>
+        <button type="button" class="calm-toggle" id="calmToggle">
+            <span class="icon" aria-hidden="true">🧘</span>
+            靜心模式
+        </button>
+    </div>
+
+    <nav class="tab-nav" aria-label="量表切換">
+        <button type="button" class="tab-button active" data-target="appearance-scale" aria-controls="appearance-scale" aria-pressed="true">容貌焦慮</button>
+        <button type="button" class="tab-button" data-target="social-anxiety-scale" aria-controls="social-anxiety-scale" aria-pressed="false">社交恐懼</button>
+    </nav>
+
+    <main>
+        <section id="appearance-scale" class="active">
+            <h2>容貌焦慮症量表</h2>
+            <p class="section-subtitle">請依照日常生活中的實際情況選擇最符合的選項。</p>
+
+            <div class="score-card">
+                <strong>分數判讀建議</strong>
+                <ul>
+                    <li>22 分以上：極可能有「容貌焦慮症」。</li>
+                    <li>14－22 分：建議與專業醫師討論，評估是否符合「容貌焦慮症」。</li>
+                    <li>14 分以下：一般而言無「容貌焦慮症」的情況。</li>
+                </ul>
+            </div>
+
+            <form id="appearanceForm">
+
+                <div class="progress-bar">
+                    <div class="progress-track">
+                        <div class="progress-fill" id="appearanceProgress"></div>
+                    </div>
+                    <div class="progress-text" id="appearanceProgressText" aria-live="polite">尚未開始</div>
+                </div>
+
+                <div class="question">
+                    <label for="Que210"><span class="q-number">1</span>你會多頻繁地、有意地檢視自己的外觀容顏（照鏡子或利用任何可反射的表面）？</label>
+                    <select name="Que[210]" id="Que210" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="728">每天約 40 次，或更多</option>
+                        <option value="730">每天約 20 次</option>
+                        <option value="694">每天約 10 次</option>
+                        <option value="693">每天約 5 次</option>
+                        <option value="695">沒有，或 1～2 次（僅出門前看看）</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que209"><span class="q-number">2</span>目前覺得自己的外觀有多醜陋、缺乏吸引力，或是「不對勁」？</label>
+                    <select name="Que[209]" id="Que209" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="731">非常醜陋或「不對勁」</option>
+                        <option value="732">很沒吸引力</option>
+                        <option value="733">中等程度沒吸引力</option>
+                        <option value="734">稍微沒吸引力</option>
+                        <option value="735">不覺得沒吸引力</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que96"><span class="q-number">3</span>容貌外觀造成你多大的壓力或心情困擾？</label>
+                    <select name="Que[96]" id="Que96" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="736">極度</option>
+                        <option value="737">非常大</option>
+                        <option value="738">中等</option>
+                        <option value="739">輕微</option>
+                        <option value="740">完全不會</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que95"><span class="q-number">4</span>容貌外觀多大程度讓你避免參與活動或與人互動？</label>
+                    <select name="Que[95]" id="Que95" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="741">完全避免</option>
+                        <option value="742">四次中約有三次避免</option>
+                        <option value="743">約一半的機會會避免</option>
+                        <option value="744">四次中約有一次避免</option>
+                        <option value="745">從不避免</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que94"><span class="q-number">5</span>你會多在意、掛念著自己的容貌外觀？</label>
+                    <select name="Que[94]" id="Que94" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="746">極度在意，一直在想</option>
+                        <option value="747">非常在意，常常在想</option>
+                        <option value="748">中度在意</option>
+                        <option value="715">輕度在意</option>
+                        <option value="716">完全不會去想</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que211"><span class="q-number">6</span>你覺得容貌外觀多大程度影響與伴侶（或未來伴侶）的關係？</label>
+                    <select name="Que[211]" id="Que211" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="717">極度影響</option>
+                        <option value="718">非常影響</option>
+                        <option value="719">中等影響</option>
+                        <option value="720">輕微影響</option>
+                        <option value="721">完全不影響</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que212"><span class="q-number">7</span>容貌外觀多大程度影響你的工作、學習或社交表現？</label>
+                    <select name="Que[212]" id="Que212" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="722">極度，無法執行</option>
+                        <option value="723">非常大</option>
+                        <option value="724">中等</option>
+                        <option value="725">輕微</option>
+                        <option value="726">完全不會</option>
+                    </select>
+                </div>
+
+                <div class="actions">
+                    <button type="reset" class="secondary">重新填寫</button>
+                    <button type="submit" class="primary">送出量表</button>
+                </div>
+            </form>
+
+            <div class="note">
+                此表單僅供離線自我檢視，資料不會上傳。完成所有題目並按下送出後，系統會在下方顯示建議判讀。
+            </div>
+
+            <div class="result-card" id="appearanceResult">
+                <div class="score">尚未開始</div>
+                <p>填寫並送出量表後會在此顯示評估結果。</p>
+            </div>
+        </section>
+
+        <section id="social-anxiety-scale">
+            <h2>社交恐懼症量表</h2>
+            <p class="section-subtitle">請根據自己在社交場合的恐懼、焦慮與逃避程度作答（0＝不會，3＝重度）。</p>
+
+            <div class="score-card">
+                <strong>分數判讀建議</strong>
+                <ul>
+                    <li>12－17 分：輕微到中度社交恐懼。</li>
+                    <li>17－23 分：有明顯社交恐懼。</li>
+                    <li>23－28 分：屬於嚴重社交恐懼。</li>
+                    <li>28 分以上：非常嚴重社交恐懼，建議尋求專業協助。</li>
+                </ul>
+            </div>
+
+            <form id="socialForm">
+
+                <div class="progress-bar">
+                    <div class="progress-track">
+                        <div class="progress-fill" id="socialProgress"></div>
+                    </div>
+                    <div class="progress-text" id="socialProgressText" aria-live="polite">尚未開始</div>
+                </div>
+
+                <div class="question">
+                    <label for="Que224"><span class="q-number">1</span>恐懼 / 焦慮 / 逃避：主動與人交談，或加入小團體。</label>
+                    <select name="Que[224]" id="Que224" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="772">不會</option>
+                        <option value="771">輕度</option>
+                        <option value="770">中度</option>
+                        <option value="769">重度</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que225"><span class="q-number">2</span>恐懼 / 焦慮 / 逃避：和別人在公眾場所一起吃、喝東西。</label>
+                    <select name="Que[225]" id="Que225" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="776">不會</option>
+                        <option value="775">輕度</option>
+                        <option value="774">中度</option>
+                        <option value="773">重度</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que226"><span class="q-number">3</span>恐懼 / 焦慮 / 逃避：與權威人士說話（例如老師、主管）。</label>
+                    <select name="Que[226]" id="Que226" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="780">不會</option>
+                        <option value="779">輕度</option>
+                        <option value="778">中度</option>
+                        <option value="777">重度</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que227"><span class="q-number">4</span>恐懼 / 焦慮 / 逃避：在觀眾面前表演、演奏或演說。</label>
+                    <select name="Que[227]" id="Que227" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="784">不會</option>
+                        <option value="783">輕度</option>
+                        <option value="782">中度</option>
+                        <option value="781">重度</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que228"><span class="q-number">5</span>恐懼 / 焦慮 / 逃避：在別人注視下工作。</label>
+                    <select name="Que[228]" id="Que228" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="788">不會</option>
+                        <option value="787">輕度</option>
+                        <option value="786">中度</option>
+                        <option value="785">重度</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que229"><span class="q-number">6</span>恐懼 / 焦慮 / 逃避：打電話給不熟的人。</label>
+                    <select name="Que[229]" id="Que229" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="792">不會</option>
+                        <option value="791">輕度</option>
+                        <option value="790">中度</option>
+                        <option value="789">重度</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que230"><span class="q-number">7</span>恐懼 / 焦慮 / 逃避：和陌生人碰面、說話。</label>
+                    <select name="Que[230]" id="Que230" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="796">不會</option>
+                        <option value="795">輕度</option>
+                        <option value="794">中度</option>
+                        <option value="793">重度</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que231"><span class="q-number">8</span>恐懼 / 焦慮 / 逃避：成為大家注意力的焦點。</label>
+                    <select name="Que[231]" id="Que231" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="800">不會</option>
+                        <option value="799">輕度</option>
+                        <option value="798">中度</option>
+                        <option value="797">重度</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que232"><span class="q-number">9</span>恐懼 / 焦慮 / 逃避：向不熟的人表達你不贊同的意見。</label>
+                    <select name="Que[232]" id="Que232" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="804">不會</option>
+                        <option value="803">輕度</option>
+                        <option value="802">中度</option>
+                        <option value="801">重度</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que233"><span class="q-number">10</span>恐懼 / 焦慮 / 逃避：在人群前報告或會議上發言。</label>
+                    <select name="Que[233]" id="Que233" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="808">不會</option>
+                        <option value="807">輕度</option>
+                        <option value="806">中度</option>
+                        <option value="805">重度</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que234"><span class="q-number">11</span>擔心自己說錯話或做錯事，被別人發現冒汗、感到不安。</label>
+                    <select name="Que[234]" id="Que234" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="812">不會</option>
+                        <option value="811">輕度</option>
+                        <option value="810">中度</option>
+                        <option value="809">重度</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label for="Que235"><span class="q-number">12</span>害怕收到不好的評語或被討論，但又不敢詢問別人意見。</label>
+                    <select name="Que[235]" id="Que235" required>
+                        <option value="" disabled selected>請選擇回答</option>
+                        <option value="816">不會</option>
+                        <option value="815">輕度</option>
+                        <option value="814">中度</option>
+                        <option value="813">重度</option>
+                    </select>
+                </div>
+
+                <div class="actions">
+                    <button type="reset" class="secondary">重新填寫</button>
+                    <button type="submit" class="primary">送出量表</button>
+                </div>
+            </form>
+
+            <div class="note">
+                本量表不會送出任何資料；完成作答並送出後，結果會顯示於下方，請依建議分數區間判讀並視情況尋求專業協助。
+            </div>
+
+            <div class="result-card" id="socialResult">
+                <div class="score">尚未開始</div>
+                <p>填寫並送出量表後會在此顯示評估結果。</p>
+            </div>
+        </section>
+    </main>
+    <div class="modal-overlay" id="resultModal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resultModalTitle" aria-describedby="resultModalMessage">
+            <button type="button" class="modal-close" id="resultModalCloseBtn" aria-label="關閉結果視窗">&times;</button>
+            <div class="modal-heading">
+                <span class="modal-context" id="resultModalContext"></span>
+                <div class="score" id="resultModalTitle">評估結果</div>
+            </div>
+            <p id="resultModalMessage"></p>
+            <div class="modal-suggestions" id="resultModalSuggestions" hidden>
+                <h4>建議行動</h4>
+                <ul id="resultModalSuggestionsList"></ul>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="primary" id="resultModalAction">了解</button>
+            </div>
+        </div>
+    </div>
+    <div class="calm-overlay" id="calmOverlay" aria-hidden="true">
+        <h2>深呼吸．放鬆</h2>
+        <div class="breath-circle">吸氣‧吐氣</div>
+        <p>請緩慢吸氣四秒，停留二秒，再吐氣四秒。重複幾次後，當你準備好了再繼續作答。</p>
+    </div>
+    <button id="backToTop" class="back-to-top" type="button" aria-label="回到頁面頂部" aria-hidden="true"></button>
+    <script src="./app.js" defer></script>
+</body>
+</html>
